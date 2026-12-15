@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>For Her</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Jost:wght@400;500;600&display=swap');
+
+        :root {
+            --paper: #f7ece4;
+            --paper-deep: #f0dfd1;
+            --wine: #7a1f3d;
+            --wine-deep: #5c1730;
+            --gold: #b8894f;
+            --ink: #2c1b22;
+            --ink-soft: #6e5a60;
+            --card: #fffaf5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Jost', sans-serif;
+            min-height: 100%;
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(184, 137, 79, 0.10), transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(122, 31, 61, 0.08), transparent 45%);
+        }
+
+        .app {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+        }
+
+        /* ---------- Cover ---------- */
+        .cover {
+            text-align: center;
+            padding: 54px 20px 40px;
+            position: relative;
+        }
+
+        .cover .eyebrow {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 17px;
+            color: var(--gold);
+            margin: 0 0 6px;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        h1.name {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: clamp(40px, 8vw, 64px);
+            margin: 0;
+            color: var(--wine-deep);
+            outline: none;
+            border-bottom: 2px dashed transparent;
+            transition: border-color .2s;
+        }
+
+        h1.name:hover {
+            border-bottom-color: var(--gold);
+            cursor: text;
+        }
+
+        .sub {
+            font-size: 15px;
+            color: var(--ink-soft);
+            margin-top: 10px;
+        }
+
+        .sub span {
+            border-bottom: 1px dashed transparent;
+        }
+
+        .sub span:hover {
+            border-bottom-color: var(--gold);
+            cursor: text;
+        }
+
+        .divider {
+            width: 70px;
+            height: 2px;
+            background: var(--gold);
+            margin: 26px auto;
+            opacity: .6;
+        }
+
+        /* ---------- Nav buttons ---------- */
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 8px 0 44px;
+        }
+
+        .tab {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 999px;
+            border: 1.5px solid var(--wine);
+            background: transparent;
+            color: var(--wine);
+            font-family: 'Jost', sans-serif;
+            font-size: 14.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background .18s, color .18s, transform .18s;
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            background: var(--wine);
+            color: #fff4ec;
+        }
+
+        .tab .pencil {
+            opacity: .55;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .tab.active .pencil {
+            opacity: .85;
+        }
+
+        .tab .pencil:hover {
+            opacity: 1;
+        }
+
+        .add-tab {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1.5px dashed var(--gold);
+            background: transparent;
+            color: var(--gold);
+            font-size: 18px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .add-tab:hover {
+            background: rgba(184, 137, 79, 0.12);
+        }
+
+        /* ---------- Panels ---------- */
+        .panel {
+            display: none;
+            animation: fade .35s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .panel h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 30px;
+            color: var(--wine-deep);
+            text-align: center;
+            margin: 0 0 26px;
+        }
+
+        /* Note / text panel */
+        .note {
+            background: var(--card);
+            border-radius: 6px;
+            padding: 40px 36px;
+            max-width: 640px;
+            margin: 0 auto;
+            box-shadow: 0 18px 40px -24px rgba(44, 27, 34, 0.35);
+            position: relative;
+            border-left: 3px solid var(--gold);
+        }
+
+        .note p {
+            font-family: 'Fraunces', serif;
+            font-size: 19px;
+            line-height: 1.75;
+            color: var(--ink);
+            margin: 0;
+            outline: none;
+        }
+
+        .note .signoff {
+            text-align: right;
+            margin-top: 22px;
+            font-style: italic;
+            color: var(--wine);
+        }
+
+        /* Reasons list panel */
+        .reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .reason-card {
+            background: var(--card);
+            padding: 22px 20px;
+            border-radius: 4px;
+            border-top: 3px solid var(--wine);
+            box-shadow: 0 14px 30px -22px rgba(44, 27, 34, 0.4);
+        }
+
+        .reason-card .num {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            color: var(--gold);
+            font-size: 14px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .reason-card [contenteditable] {
+            outline: none;
+            font-size: 15.5px;
+            line-height: 1.55;
+            color: var(--ink);
+        }
+
+        /* Gallery panel */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 26px;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .polaroid {
+            background: #fffdfb;
+            padding: 14px 14px 34px;
+            box-shadow: 0 16px 30px -18px rgba(44, 27, 34, 0.45);
+            border-radius: 2px;
+            transform: rotate(var(--r, 0deg));
+            transition: transform .2s;
+            position: relative;
+        }
+
+        .polaroid:nth-child(3n+1) {
+            --r: -2.5deg;
+        }
+
+        .polaroid:nth-child(3n+2) {
+            --r: 1.8deg;
+        }
+
+        .polaroid:nth-child(3n+3) {
+            --r: -1deg;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) translateY(-4px);
+        }
+
+        .photo-slot {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: var(--paper-deep);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            color: var(--ink-soft);
+            font-size: 13px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-slot:hover {
+            background: #e9d5c1;
+        }
+
+        .caption {
+            margin-top: 10px;
+            text-align: center;
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 14px;
+            color: var(--ink-soft);
+            outline: none;
+        }
+
+        .page-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .page-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 24px;
+            border-radius: 999px;
+            border: 1.5px solid var(--wine);
+            background: transparent;
+            color: var(--wine);
+            font-family: 'Jost', sans-serif;
+            font-size: 14.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background .18s, color .18s, transform .18s;
+        }
+
+        .page-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .page-btn.next {
+            background: var(--wine);
+            color: #fff4ec;
+        }
+
+        .page-btn.next:hover {
+            background: var(--wine-deep);
+            border-color: var(--wine-deep);
+        }
+
+        .hint {
+            text-align: center;
+            color: var(--ink-soft);
+            font-size: 12.5px;
+            margin-top: 30px;
+            opacity: .75;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <div class="cover">
+            <p class="eyebrow">a little something for</p>
+            <div class="title-row">
+                <h1 class="name" contenteditable="true" spellcheck="false">My Love</h1>
+            </div>
+            <p class="sub">from <span contenteditable="true" spellcheck="false">your name</span> — click any text on
+                this page to make it yours</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="nav" id="nav"></div>
+
+        <div id="panels"></div>
+
+        <p class="hint">Click a photo frame to upload your own picture · click the pencil to rename a tab · tap “+” to
+            add more</p>
+    </div>
+
+    <script>
+        const state = {
+            tabs: [
+                {
+                    id: 't1', label: 'Our Story', type: 'note',
+                    content: "It started the way the best things do — quietly, and then all at once. Every day with you has felt like a page I didn't want to end. This is our story, and it's still being written.",
+                    signoff: "— to be continued"
+                },
+                {
+                    id: 't2', label: 'Why I Love You', type: 'reasons',
+                    items: [
+                        "The way you laugh at your own jokes before you finish telling them.",
+                        "How you make ordinary days feel like something worth remembering.",
+                        "Your patience with me, even when I don't deserve it.",
+                        "The way you say my name."
+                    ]
+                },
+                {
+                    id: 't3', label: 'Our Memories', type: 'gallery',
+                    photos: [
+                        { src: 'photos/pic1.jpeg', caption: 'the day we met' },
+                        { src: 'photos/pic2.jpeg', caption: 'that trip we still talk about' },
+                        { src: 'photos/pic3.jpeg', caption: 'just because' }
+                    ]
+                },
+                {
+                    id: 't4', label: 'Just Because', type: 'note',
+                    content: "No reason for this page except that I wanted one more place to say it: I'm grateful for you, today and every day.",
+                    signoff: "— always"
+                }
+            ],
+            active: 't1'
+        };
+
+        const navEl = document.getElementById('nav');
+        const panelsEl = document.getElementById('panels');
+        let idCounter = 100;
+
+        function render() {
+            navEl.innerHTML = '';
+            state.tabs.forEach(tab => {
+                const btn = document.createElement('button');
+                btn.className = 'tab' + (tab.id === state.active ? ' active' : '');
+                btn.innerHTML = `<span class="label">${escapeHtml(tab.label)}</span><span class="pencil" title="Rename">✎</span>`;
+                btn.querySelector('.label').addEventListener('click', () => { state.active = tab.id; render(); });
+                btn.querySelector('.pencil').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const newName = prompt('Rename this button:', tab.label);
+                    if (newName && newName.trim()) { tab.label = newName.trim(); render(); }
+                });
+                navEl.appendChild(btn);
+            });
+            const addBtn = document.createElement('button');
+            addBtn.className = 'add-tab';
+            addBtn.title = 'Add a new section';
+            addBtn.textContent = '+';
+            addBtn.addEventListener('click', () => {
+                const name = prompt('Name your new button:', 'New Section');
+                if (!name || !name.trim()) return;
+                const id = 't' + (idCounter++);
+                state.tabs.push({ id, label: name.trim(), type: 'note', content: 'Write something here…', signoff: '' });
+                state.active = id;
+                render();
+            });
+            navEl.appendChild(addBtn);
+
+            panelsEl.innerHTML = '';
+            state.tabs.forEach((tab, index) => {
+                const panel = document.createElement('div');
+                panel.className = 'panel' + (tab.id === state.active ? ' active' : '');
+                panel.appendChild(renderPanelContent(tab, index));
+                panelsEl.appendChild(panel);
+            });
+        }
+
+        function renderPanelContent(tab, index) {
+            const wrap = document.createElement('div');
+            const h2 = document.createElement('h2');
+            h2.textContent = tab.label;
+            wrap.appendChild(h2);
+
+            if (tab.type === 'note') {
+                const note = document.createElement('div');
+                note.className = 'note';
+                const p = document.createElement('p');
+                p.contentEditable = 'true';
+                p.spellcheck = false;
+                p.textContent = tab.content;
+                p.addEventListener('input', () => tab.content = p.textContent);
+                note.appendChild(p);
+                const sign = document.createElement('div');
+                sign.className = 'signoff';
+                sign.contentEditable = 'true';
+                sign.spellcheck = false;
+                sign.textContent = tab.signoff || '';
+                sign.addEventListener('input', () => tab.signoff = sign.textContent);
+                note.appendChild(sign);
+                wrap.appendChild(note);
+            }
+
+            if (tab.type === 'reasons') {
+                const grid = document.createElement('div');
+                grid.className = 'reasons';
+                tab.items.forEach((text, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'reason-card';
+                    const num = document.createElement('span');
+                    num.className = 'num';
+                    num.textContent = 'reason ' + String(i + 1).padStart(2, '0');
+                    const body = document.createElement('div');
+                    body.contentEditable = 'true';
+                    body.spellcheck = false;
+                    body.textContent = text;
+                    body.addEventListener('input', () => tab.items[i] = body.textContent);
+                    card.appendChild(num);
+                    card.appendChild(body);
+                    grid.appendChild(card);
+                });
+                wrap.appendChild(grid);
+            }
+
+            if (tab.type === 'gallery') {
+                const grid = document.createElement('div');
+                grid.className = 'gallery';
+                tab.photos.forEach((photo, i) => {
+                    const frame = document.createElement('div');
+                    frame.className = 'polaroid';
+
+                    const slot = document.createElement('label');
+                    slot.className = 'photo-slot';
+                    const placeholderText = 'add photo in photos/ or click';
+                    if (photo.src) {
+                        const img = document.createElement('img');
+                        img.src = photo.src;
+                        img.alt = photo.caption || 'Memory photo';
+                        img.addEventListener('error', () => {
+                            img.remove();
+                            const fallback = document.createElement('span');
+                            fallback.textContent = placeholderText;
+                            slot.insertBefore(fallback, input);
+                        });
+                        slot.appendChild(img);
+                    } else {
+                        const fallback = document.createElement('span');
+                        fallback.textContent = placeholderText;
+                        slot.appendChild(fallback);
+                    }
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    input.accept = 'image/*';
+                    input.style.display = 'none';
+                    input.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = (ev) => { photo.src = ev.target.result; render(); };
+                        reader.readAsDataURL(file);
+                    });
+                    slot.appendChild(input);
+                    frame.appendChild(slot);
+
+                    const cap = document.createElement('div');
+                    cap.className = 'caption';
+                    cap.contentEditable = 'true';
+                    cap.spellcheck = false;
+                    cap.textContent = photo.caption || '';
+                    cap.addEventListener('input', () => photo.caption = cap.textContent);
+                    frame.appendChild(cap);
+
+                    grid.appendChild(frame);
+                });
+
+                wrap.appendChild(grid);
+            }
+
+            const pageNav = document.createElement('div');
+            pageNav.className = 'page-nav';
+
+            if (index > 0) {
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'page-btn prev';
+                prevBtn.textContent = '← Previous';
+                prevBtn.title = 'Go to ' + state.tabs[index - 1].label;
+                prevBtn.addEventListener('click', () => {
+                    state.active = state.tabs[index - 1].id;
+                    render();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                pageNav.appendChild(prevBtn);
+            }
+
+            if (index < state.tabs.length - 1) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'page-btn next';
+                nextBtn.textContent = 'Next Page →';
+                nextBtn.title = 'Go to ' + state.tabs[index + 1].label;
+                nextBtn.addEventListener('click', () => {
+                    state.active = state.tabs[index + 1].id;
+                    render();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                pageNav.appendChild(nextBtn);
+            }
+
+            if (pageNav.children.length > 0) {
+                wrap.appendChild(pageNav);
+            }
+
+            return wrap;
+        }
+
+        function escapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        async function loadPhotosFromFolder() {
+            const galleryTab = state.tabs.find(t => t.type === 'gallery');
+            if (!galleryTab) return;
+            try {
+                const res = await fetch('photos/');
+                if (!res.ok) return;
+                const html = await res.text();
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const imageExts = /\.(jpe?g|png|gif|webp|avif)$/i;
+                const files = [];
+                doc.querySelectorAll('a[href]').forEach(a => {
+                    const href = a.getAttribute('href').split('?')[0].split('#')[0];
+                    if (!imageExts.test(href)) return;
+                    const filename = decodeURIComponent(href.split('/').pop());
+                    if (filename && !files.includes(filename)) files.push(filename);
+                });
+                if (files.length === 0) return;
+                const existingCaptions = galleryTab.photos.map(p => p.caption);
+                galleryTab.photos = files.map((file, i) => ({
+                    src: 'photos/' + encodeURIComponent(file),
+                    caption: existingCaptions[i] || file.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ')
+                }));
+                render();
+            } catch (_) {
+                // Directory listing unavailable (e.g. file:// or static host); falls back to photos/1.jpg, etc.
+            }
+        }
+
+        render();
+        loadPhotosFromFolder();
+    </script>
+
+</body>
+
+</html>
